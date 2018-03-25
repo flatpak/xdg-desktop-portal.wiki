@@ -73,3 +73,18 @@ Example:
    * x-scheme-handler/mailto 0x0
      * org.telegram.desktop    "evolution,1"
      * org.gnome.Recipes       "evolution,3,5"
+
+## The devices table
+
+The devices table is used by the Device portal (which in turn is used by pulseaudio).
+
+It has objects that represent a fixed set of common devices: "speakers", "microphone", "camera",
+and does not use extra data.
+
+The permission string can be "yes", "no", or "ask".
+
+Example:
+ * devices
+   * speakers
+     * org.telegram.desktop  "yes"
+     * org.gnome.Rhythmbox3  "ask"
