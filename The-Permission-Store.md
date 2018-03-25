@@ -24,11 +24,8 @@ The documents table is used by the document portal.
 
 Each object is a file in the document portal, represented by its ID.
 
-The permissions are a comma-separated list with the possible entries
- * read
- * write
- * delete
- * grant-permissions
+The permissions are a comma-separated list with the possible entries "read", "write", "delete" and
+"grant-permissions".
 
 The extra data for each object is a GVariant with this format: (ayttu) containing the path,
 the st_dev and st_ino fields from stat, and a flags field that can have the values
