@@ -54,3 +54,22 @@ Example:
    * notification 0x0
      * org.gnome.Recipes  "yes"
      * org.gnome.Eog      "no"
+
+## The desktop-used-apps table
+
+The desktop-used-apps table is used by the OpenURI portal.
+
+Each object is a content format, represented by a mime type or x-scheme-handler
+pseudo-mimetype). No extra data is used.
+
+The permission string consists of 2 or 3 comma-separated fields. The first is the
+application ID of the last-used handler, the second is a use count, and the optional
+third a threshold number. The OpenURI portal uses the use count and threshold to
+determine whether to present and app chooser dialog or just launch the application
+directly.
+
+Example:
+ * desktop-used-apps
+   * x-scheme-handler/mailto 0x0
+     * org.telegram.desktop    "evolution,1"
+     * org.gnome.Recipes       "evolution,3,5"
