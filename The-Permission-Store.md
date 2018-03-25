@@ -40,3 +40,17 @@ Example:
    * 107c97e4 (b'/home/mclasen/Pictures/forget-me.png',64771,3670087,0)
      * org.gnome.Recipes   "read,grant-permissions" 
      * org.gnome.Eog       "read,write,delete"
+
+## The notifications table
+
+The notifications table is used by the notification portal.
+
+It uses only a single object with the fixed ID "notification" and no extra data.
+
+The permission string can be either "yes" or "no".
+
+Example:
+ * notifications
+   * notification 0x0
+     * org.gnome.Recipes  "yes"
+     * org.gnome.Eog      "no"
