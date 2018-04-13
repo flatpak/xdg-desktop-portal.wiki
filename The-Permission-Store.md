@@ -57,11 +57,11 @@ Example:
 The desktop-used-apps table is used by the OpenURI portal.
 
 Each object is a content format, represented by a mime type or x-scheme-handler
-pseudo-mimetype). No extra data is used.
+(pseudo-mimetype). No extra data is used.
 
 The permission string consists of 2 or 3 comma-separated fields. The first is the
 application ID of the last-used handler, the second is a use count, and the optional
-third a threshold number. The OpenURI portal uses the use count and threshold to
+third a threshold number that will be used, if defined, along with the use count field to
 determine whether to present and app chooser dialog or just launch the application
 directly.
 
@@ -70,6 +70,16 @@ Example:
    * x-scheme-handler/mailto 0x0
      * org.telegram.desktop    "evolution,1"
      * org.gnome.Recipes       "evolution,3,5"
+
+By default, no thresholds are set for any installed flatpak application, meaning that the comparison against the use count won't ever be performed unless such thresholds are explicitly set, for which we'll need additional tooling that we don't have in place yet.
+
+Therefore, in this default scenario (no thresholds) the app chooser dialog would always be shown, but to make the experience less frustrating we have defined a few exceptions where the dialog would be skipped, if **ALL the following conditions** are met: 
+  * The mime type is `inode/directory` **OR** the x-scheme-handler of the URI is either `http` or `https`.
+  * There is a **default application** to handle the URI **OR** there's only one candidate application available.
+
+For instance, the relaxed rules above mean that you won't ever see the app chooser dialog if you try to open a web page or a `file:///path/to/directory` URI and you either have a default handler defined for them (e.g. GNOME Web, Nautilus) or you don't have any default explicitly defined but no other alternative apps available to handle such URIs.
+
+Remebet that these relaxed rules will **only** be applied if no threshold is defined. As soon as a threshold is in place, the decision of skipping the dialog will only be based on such threshold and the use count.
 
 ## The devices table
 
