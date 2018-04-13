@@ -79,7 +79,7 @@ Therefore, in this default scenario (no thresholds) the app chooser dialog would
 
 For instance, the relaxed rules above mean that you won't ever see the app chooser dialog if you try to open a web page or a `file:///path/to/directory` URI and you either have a default handler defined for them (e.g. GNOME Web, Nautilus) or you don't have any default explicitly defined but no other alternative apps available to handle such URIs.
 
-Remebet that these relaxed rules will **only** be applied if no threshold is defined. As soon as a threshold is in place, the decision of skipping the dialog will only be based on such threshold and the use count.
+Remeber that these relaxed rules will **only** be applied if no threshold is defined. As soon as a threshold is in place, the decision of skipping the dialog will only be based on such threshold and the use count.
 
 ## The devices table
 
