@@ -74,8 +74,8 @@ Example:
 By default, no thresholds are set for any installed flatpak application, meaning that the comparison against the use count won't ever be performed unless such thresholds are explicitly set, for which we'll need additional tooling that we don't have in place yet.
 
 Therefore, in this default scenario (no thresholds) the app chooser dialog would always be shown, but to make the experience less frustrating we have defined a few exceptions where the dialog would be skipped, if **ALL the following conditions** are met: 
-  * The mime type is `inode/directory` **OR** the x-scheme-handler of the URI is either `http` or `https`.
-  * There is a **default application** to handle the URI **OR** there's only one candidate application available.
+  * The mime type is `inode/directory` **OR** the x-scheme-handler is either `http` or `https`.
+  * There is a **default application** to handle the URI **OR** only one candidate application available.
 
 For instance, the relaxed rules above mean that you won't ever see the app chooser dialog if you try to open a web page or a `file:///path/to/directory` URI and you either have a default handler defined for them (e.g. GNOME Web, Nautilus) or you don't have any default explicitly defined but no other alternative apps available to handle such URIs.
 
