@@ -95,3 +95,22 @@ Example:
    * speakers
      * org.telegram.desktop  "yes"
      * org.gnome.Rhythmbox3  "ask"
+
+## The location table
+
+The location table is used by the Location portal (which uses geoclue).
+
+It uses only a single object with the fixed ID "location" and no extra data.
+
+The permissions string for each application entry consists of the allowed accuracy
+and the last-use timestamp (using monotonic time).
+
+Example:
+ * location
+   * location
+     * org.gnome.PortalTest   CITY,1234131441
+     * org.gnome.Todo         EXACT,00909313134
+     * org.gnome.Polari       NONE,0
+
+The portal will only set the accuracy to EXACT. A different UI could let the user
+specify more limited accuracy.
