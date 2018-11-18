@@ -103,7 +103,8 @@ The location table is used by the Location portal (which uses geoclue).
 It uses only a single object with the fixed ID "location" and no extra data.
 
 The permissions string for each application entry consists of the allowed accuracy
-and the last-use timestamp (using monotonic time).
+and the last-use timestamp (using monotonic time). The possible values for the accuracy are
+NONE, COUNTRY, CITY, NEIGHBORHOOD, STREET, EXACT.
 
 Example:
  * location
