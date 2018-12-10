@@ -15,8 +15,8 @@ extra data can be associated with each object. The permissions are stored as a f
 of which depends on the table in question.
 
 Beyond the general object/subject/permissions format, the format of permissions and extra data in each
-table is an implementation detail of the portals using the table. The documentation here is provided for
-debugging purposes.
+table, and the policy for when no entry is found are implementation details of the portals using the table.
+The documentation here is provided for debugging purposes.
 
 ## The documents table
 
@@ -44,7 +44,7 @@ The notifications table is used by the notification portal.
 
 It uses only a single object with the fixed ID "notification" and no extra data.
 
-The permission string can be either "yes" or "no".
+The permission string can be either "yes" or "no", and absence of an entry will be interpreted as "yes".
 
 Example:
  * notifications
@@ -79,7 +79,7 @@ Therefore, in this default scenario (no thresholds) the app chooser dialog would
 
 For instance, the relaxed rules above mean that you won't ever see the app chooser dialog if you try to open a web page or a `file:///path/to/directory` URI and you either have a default handler defined for them (e.g. GNOME Web, Nautilus) or you don't have any default explicitly defined but no other alternative apps available to handle such URIs.
 
-Remeber that these relaxed rules will **only** be applied if no threshold is defined. As soon as a threshold is in place, the decision of skipping the dialog will only be based on such threshold and the use count.
+Remember that these relaxed rules will **only** be applied if no threshold is defined. As soon as a threshold is in place, the decision of skipping the dialog will only be based on such threshold and the use count.
 
 ## The devices table
 
@@ -115,3 +115,21 @@ Example:
 
 The portal will only set the accuracy to EXACT. A different UI could let the user
 specify more limited accuracy.
+
+## The inhibit table
+
+The inhibit table is used by the Inhibit portal.
+
+It uses only a single object with the fixed ID "inhibit" and no extra data.
+
+The permissions for each application entry can contain the strings "logout", "switch", "suspend" and "idle".
+
+Example:
+ * inhibit
+   * inhibit
+     * org.gnome.PortalTest   logout,switch,suspend
+     * org.gnome.Todo         idle
+     * org.gnome.Polari
+
+If no entry is found, the portal allows all forms of inhibiting,
+
