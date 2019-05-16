@@ -133,3 +133,20 @@ Example:
 
 If no entry is found, the portal allows all forms of inhibiting,
 
+## The background table
+
+The background table is used by the Background portal to control which applications are
+allowed to run 'in the background' (ie with no windows open).
+
+It uses only a single object with the fixed ID "background" and no extra data.
+
+The permissions for each application entry can be the strings "yes", "no" or "ask".
+
+Example:
+ * background
+   * background
+     * org.telegram.desktop   yes
+     * org.gnome.Todo         yes
+     * org.gnome.Polari       ask
+
+If no entry is found, the portal asks.
