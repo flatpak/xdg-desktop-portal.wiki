@@ -57,29 +57,33 @@ Example:
 The desktop-used-apps table is used by the OpenURI portal.
 
 Each object is a content format, represented by a mime type or x-scheme-handler
-(pseudo-mimetype). No extra data is used.
+(pseudo-mimetype).
+
+Since 1.6, the openuri portal will use extra data if it is a vardict,
+and will look at the 'always-ask' key, which is expected to be a boolean. If it is set
+to true, then the portal will always present an app chooser for resources of this type.
 
 The permission string consists of 2 or 3 comma-separated fields. The first is the
-application ID of the last-used handler, the second is a use count, and the optional
-third a threshold number that will be used, if defined, along with the use count field to
-determine whether to present an app chooser dialog or just launch the application
-directly.
+ID of the last-used handler. Note that this is not necessarily a Flatpak application ID, but
+it is always the basename of the desktop file to launch (without the .desktop extension).
+
+The second field is a use count, and the optional third field is a threshold number that
+will be used, if defined, along with the use count field to determine whether to present
+an app chooser dialog or just launch the application directly. If the threshold field is
+not present, it is assumed to have the default value (3). If the threshold has the
+special value INT_MAX (ie 2147483647), then the app chooser dialog is shown, regardless.
 
 Example:
  * desktop-used-apps
-   * x-scheme-handler/mailto 0x0
-     * org.telegram.desktop    "evolution,1"
+   * x-scheme-handler/mailto {'always-ask':\<true\>}
+     * org.inkscape.Inkscape   "evolution,1"
      * org.gnome.Recipes       "evolution,3,5"
 
-By default, no thresholds are set for any installed flatpak application, meaning that the comparison against the use count won't ever be performed unless such thresholds are explicitly set, for which we'll need additional tooling that we don't have in place yet.
-
-Therefore, in this default scenario (no thresholds) the app chooser dialog would always be shown, but to make the experience less frustrating we have defined a few exceptions where the dialog would be skipped, if **ALL the following conditions** are met: 
-  * The mime type is `inode/directory` **OR** the x-scheme-handler is either `http` or `https`.
-  * There is a **default application** to handle the URI **OR** only one candidate application available.
-
-For instance, the relaxed rules above mean that you won't ever see the app chooser dialog if you try to open a web page or a `file:///path/to/directory` URI and you either have a default handler defined for them (e.g. GNOME Web, Nautilus) or you don't have any default explicitly defined but no other alternative apps available to handle such URIs.
-
-Remember that these relaxed rules will **only** be applied if no threshold is defined. As soon as a threshold is in place, the decision of skipping the dialog will only be based on such threshold and the use count.
+The portal may decide not to show the app chooser dialog unless the threshold or extra data
+enforce it (or the application explicitly requested it). For example, the portal currently
+avoids the app chooser if any of the following are true:
+  * The mime type is `inode/directory` or the x-scheme-handler is either `http` or `https`, and there is a default handler for this type
+  * Only one application can handle the mime type
 
 ## The devices table
 
