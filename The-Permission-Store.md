@@ -154,3 +154,24 @@ Example:
      * org.gnome.Polari       ask
 
 If no entry is found, the portal asks.
+
+## The flatpak table
+
+The flatpak table is used by the flatpak portal. It contains permissions for
+flatpak-specific functionality, such as spawning new flatpak sandboxes or installing
+updates.
+
+Currently, the table has a single object with the fixed ID 'updates' and no extra state.
+This ID is used when an application wants to update itself.
+
+The permissions for each application entry can be the strings "yes", "no" or "ask".
+
+Example:
+
+ * flatpak
+   * updates
+     * org.telegram.desktop   yes
+     * org.gnome.Todo         no
+     * org.gnome.Polari       ask
+
+If no entry is found, the portal asks.
